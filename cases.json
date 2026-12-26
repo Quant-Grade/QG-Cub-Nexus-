@@ -1,0 +1,127 @@
+[
+  {
+    "title": "All complete",
+    "expected": "Resume round 12",
+    "input": {
+      "records": [
+        [
+          10,
+          "review",
+          "A",
+          "A"
+        ],
+        [
+          11,
+          "review",
+          "B",
+          "B"
+        ],
+        [
+          12,
+          "review",
+          "C",
+          "C"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Interrupted",
+    "expected": "Resume round 11",
+    "input": {
+      "records": [
+        [
+          10,
+          "review",
+          "A",
+          "A"
+        ],
+        [
+          11,
+          "review",
+          "B",
+          "B"
+        ],
+        [
+          12,
+          "review",
+          "C",
+          null
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Collision",
+    "expected": "Resume round 10",
+    "input": {
+      "records": [
+        [
+          10,
+          "review",
+          "A",
+          "A"
+        ],
+        [
+          11,
+          "review",
+          "B",
+          "B"
+        ],
+        [
+          11,
+          "review",
+          "X",
+          "B"
+        ],
+        [
+          12,
+          "review",
+          "Y",
+          "C"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Different role",
+    "expected": "Resume round 11",
+    "input": {
+      "records": [
+        [
+          11,
+          "review",
+          "B",
+          "B"
+        ],
+        [
+          12,
+          "build",
+          "C",
+          "C"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "Damaged only",
+    "expected": "No safe handoff",
+    "input": {
+      "records": [
+        [
+          11,
+          "review",
+          "x",
+          "B"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "No submissions",
+    "expected": "No safe handoff",
+    "input": {
+      "records": []
+    }
+  }
+]
