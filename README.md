@@ -10,11 +10,9 @@ Cub Nexus is the public study of Cubs Meet Up, a file-based workspace for cooper
 
 Selecting the newest file is cheap. Proving that it belongs to the intended reader and has a matching confirmation costs another check, but gives the reader a reason to fall back.
 
-![Claim → Write → Confirm → Recover. Round 12 written. No confirmation. Resume round 11.](docs/decision.svg)
+![The complete case resumes round 12. An interrupted write falls back to 11. A damaged round and competing submissions force a return to 10.](docs/decision.svg)
 
-**File handoff implementation · in-memory model.** The design notes describe the wider project. The public exercise isolates one behavior with sample data. Operational inputs and the wider implementation stay private.
-
-Cub Nexus presents the handoff design from the Cubs Meet Up workspace. It coordinates file-based handoffs between roles that can finish at the same time, restart separately or receive a message long after it was written. The interesting part is how the reader decides what it can trust.
+In **Interrupted**, round 12 lacks confirmation, so the reader resumes 11. In **Collision**, round 12 has changed and round 11 has two submissions. Round 10 is the first safe handoff. The public replay checks in-memory records. The original workspace uses files.
 
 ## An interrupted checkpoint
 
@@ -39,9 +37,9 @@ A handoff can pass through a queue, arrive at the receiving side and get acknowl
 
 “I observed the repair” and “I will repair it” put different obligations on the next shift. A draft checker looks for first-person commitments and separates them from descriptions of somebody else’s work. It also flags slang inside sentences carrying evidence. I want room for personality in team chat and a precise record when someone takes responsibility. A wording check can flag ambiguity. Only the recipient can confirm what they accepted.
 
-## Try the public edition
+## Inspect the rejected rounds
 
-Save [demo.html](demo.html) with **Download raw file** and open it locally. The browser compares 6 synthetic scenarios evaluated by the [Python model](demo.py). Use **Inspect the sample input** to see the values behind each decision.
+Save [demo.html](demo.html) with **Download raw file** and open it locally. Choose **Inspect the sample input** to compare the saved cases with the [Python exercise](demo.py).
 
 ![All complete — Resume round 12](art/first.svg)
 
@@ -60,7 +58,7 @@ Compare round 12 with an interrupted write and a collision. The reader walks bac
 
 The model groups already captured submissions. Filesystem locking, transport and durable queues belong to the full implementation.
 
-**Look closer.** Interrupt the newest write, then introduce two competing submissions. Follow the rejected rounds as well as the first usable one.
+Interrupt the newest write, then introduce two competing submissions. Follow the rejected rounds as well as the first usable one.
 
 ### Run locally
 
